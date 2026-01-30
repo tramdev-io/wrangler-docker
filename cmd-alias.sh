@@ -16,7 +16,6 @@ alias wrangler-dev="docker run --rm -it \
   -v "$PWD:/app" \
   -v "$HOME/.wrangler:/root/.wrangler" \
   -p 8787:8787 \
-  --ip 0.0.0.0 \
   -w /app \
   wrangler:1.0 \
   wrangler dev --ip 0.0.0.0"
