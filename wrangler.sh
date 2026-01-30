@@ -2,14 +2,25 @@
 
 # Wrangler Docker Wrapper
 #
-# Usage:
-#   source wrangler.sh
+# Usage Option 1 (Install as command):
+# ```bash
+#   cp wrangler.sh ~/bin/wrangler
+#   chmod +x ~/bin/wrangler
+#   # Ensure ~/bin is in your PATH
+#   export PATH="$HOME/bin:$PATH"
+#   # Then use directly:
+#   wrangler dev
+# ```
 #
-# Then use wrangler commands normally:
+# Usage Option 2 (Source as function):
+# ```bash
+#   source wrangler.sh
+#   # Then use wrangler commands normally:
 #   wrangler dev
 #   wrangler pages dev
 #   wrangler login
 #   wrangler publish
+# ```
 #
 # Custom Docker options:
 #   export WRANGLER_DOCKER_OPTS="-e MY_VAR=value --network host"
@@ -54,3 +65,8 @@ wrangler() {
   # Build and execute the docker command
   docker run "${docker_flags[@]}" wrangler:1.0 wrangler "$@" "${wrangler_extra_args[@]}"
 }
+
+# If script is being executed (not sourced), run the function
+if [ "${BASH_SOURCE[0]}" = "${0}" ]; then
+  wrangler "$@"
+fi
